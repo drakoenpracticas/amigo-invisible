@@ -1,4 +1,5 @@
 """Start the preview with fictional, temporary data only."""
+import argparse
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,6 +19,11 @@ class Quiet(WSGIRequestHandler):
         pass
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--host", choices=["127.0.0.1"], default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT","3000")))
+    parser.add_argument("--strictPort", action="store_true")
+    args=parser.parse_args()
     with TemporaryDirectory(prefix="drako-demo-") as work:
         path=Path(work)/"demo.sqlite3"
         app=make_app(path,secure_cookie=False)
@@ -26,9 +32,8 @@ def main():
             db.executemany("INSERT INTO person(name,email,password,wishes) VALUES(?,?,?,?)",[(n,e,encode(DEMO_PASSWORD),w) for n,e,w in DEMO_USERS])
             ids=[p["id"] for p in db.execute("SELECT id FROM person WHERE admin=0 ORDER BY id")]
             db.executemany("INSERT INTO draw VALUES(?,?)",draw_pairs(ids))
-        port=int(os.environ.get("PORT","3000"))
-        with make_server("127.0.0.1",port,app,handler_class=Quiet) as server:
-            print(f"Demo de Drako escuchando en el puerto {port}",flush=True)
+        with make_server(args.host,args.port,app,handler_class=Quiet) as server:
+            print(f"Demo de Drako escuchando en el puerto {args.port}",flush=True)
             server.serve_forever()
 
 if __name__=="__main__":
