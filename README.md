@@ -1,5 +1,7 @@
 # Amigo Invisible · Drako
 
+[▶ Ver el reel de 35 segundos en Instagram](https://www.instagram.com/p/Dgf_1hQuArv/)
+
 Versión 0.1. Una web en español para organizar un único sorteo privado, con Python 3.10+ y SQLite. No requiere instalar paquetes. No pide acceso al correo ni envía mensajes.
 
 - **Organización:** crea invitaciones individuales, comprueba quién activó su cuenta y lanza el sorteo. No se muestran asignaciones en su panel.
