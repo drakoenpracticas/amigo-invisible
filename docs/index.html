@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prueba el sorteo de Amigo Invisible con datos ficticios. Un proyecto de Drako."><title>Amigo Invisible · Demo de Drako</title>
+<style>
+:root{color-scheme:dark;--bg:#101911;--surface:#1b2b1d;--line:#466547;--text:#fff7e9;--muted:#c0d0bd;--lime:#d8f4a8;--orange:#ffc17e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#2b462e,var(--bg) 580px);color:var(--text);font:1rem/1.5 system-ui,sans-serif}main{max-width:38rem;margin:auto;padding:2rem clamp(1rem,5vw,2rem) 3rem}header{margin-bottom:1.75rem}.brand,.eyebrow{font-size:.875rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}h1{font-size:clamp(2rem,8vw,3rem);line-height:1.1;margin:.6rem 0}p{margin:.5rem 0;color:var(--muted)}.badge{display:inline-block;border:1px solid var(--line);border-radius:1rem;padding:.25rem .75rem;margin:.5rem 0;color:var(--lime);font-weight:700;font-size:.875rem}fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:700}fieldset div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.65rem 0 1rem}button{font:inherit;font-weight:700;min-height:3rem;padding:.55rem;border-radius:.9rem;border:1px solid var(--line);background:#253a28;color:var(--text);cursor:pointer}button[aria-pressed=true]{background:var(--lime);color:#182312}button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.card{background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;padding:1.15rem;margin-bottom:1rem}.result strong{display:block;color:var(--lime);font-size:2rem;line-height:1.2;margin:.4rem 0}h2{font-size:1.23rem;margin:0}ul{margin:.65rem 0 0;padding-left:1.25rem}li+li{margin-top:.45rem}a{color:var(--lime);text-underline-offset:.2em}footer{margin-top:1.5rem;color:var(--muted)}footer a{display:inline-block;padding:.55rem 0}
+</style></head>
+<body><main>
+<header><div class="brand">🐉 Drako en prácticas</div><h1>Amigo Invisible</h1><p>Dos personas del mismo grupo. Dos resultados distintos. Prueba cómo se ve desde cada cuenta.</p><span class="badge">Demo con datos ficticios</span></header>
+<fieldset><legend>Elige a quién vas a representar</legend><div><button type="button" data-person="alba" aria-pressed="true" aria-controls="reveal">Entrar como Alba</button><button type="button" data-person="diego" aria-pressed="false" aria-controls="reveal">Entrar como Diego</button></div></fieldset>
+<noscript><p>Activa JavaScript para cambiar de personaje.</p></noscript>
+<section id="reveal" class="card result" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="viewer">Vista de Alba</div><h2>Te toca regalar a</h2><strong id="recipient">Nora</strong><p>En la app real, solo tu cuenta ve a quién te toca regalar.</p></section>
+<section class="card" aria-labelledby="wishlist"><h2 id="wishlist">Ideas de regalo del grupo</h2><p>La lista es compartida. Los resultados del sorteo, no.</p><ul><li><b>Nora:</b> una planta que aguante poca luz.</li><li><b>Lucas:</b> un libro de aventuras.</li><li><b>Alba:</b> una libreta de tapa dura.</li><li><b>Diego:</b> una taza para el café.</li></ul></section>
+<footer>No pide cuenta, no guarda datos y no organiza un sorteo real.<br><a href="https://github.com/drakoenpracticas/amigo-invisible">Ver la app y el código en GitHub</a></footer>
+</main><script>
+const people = Object.freeze({alba:{name:'Alba',recipient:'Nora'},diego:{name:'Diego',recipient:'Lucas'}});
+const controls = [...document.querySelectorAll('button[data-person]')];
+for(const button of controls){button.addEventListener('click',()=>{
+const key=button.dataset.person; if(!Object.hasOwn(people,key)) return;
+for(const control of controls) control.setAttribute('aria-pressed',String(control.dataset.person===key));
+document.getElementById('viewer').textContent='Vista de '+people[key].name;
+document.getElementById('recipient').textContent=people[key].recipient;
+});}
+</script></body></html>
